@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="03-create-trades-table" author="junbetterway">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists schemaName="public" tableName="trade"/>
+            </not>
+        </preConditions>
+
+        <createTable schemaName="public" tableName="trade" remarks="Stores trades in the system">
+            <column name="id" type="serial" remarks="Primary key from sequence">
+                <constraints nullable="false" primaryKey="true" unique="true" primaryKeyName="pk_trade"/>
+            </column>
+            <column name="system_id" type="varchar" remarks="System identifier of the trade (reference number)">
+                <constraints nullable="false" />
+            </column>
+            <column name="price" type="numeric(8,4)" remarks="Price of the trade" />
+            <column name="size" type="numeric(11,2)" remarks="Size of the trade" />
+            <column name="status" type="varchar(10)" remarks="Status of the trade">
+                <constraints nullable="false" />
+            </column>
+            <column name="error_details" type="text" remarks="Detailed description of the error" />
+        </createTable>
+
+        <createIndex indexName="idx_trade_system_id" schemaName="public" tableName="trade">
+            <column name="system_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

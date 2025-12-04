@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'Learn AI'">Learn AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        (function(t,a,l,k,j,s){
+        s=a.createElement('script');s.async=1;s.src='https://cdn.talkjs.com/talk.js';a.head.appendChild(s)
+        ;k=t.Promise;t.Talk={v:3,ready:{then:function(f){if(k)return new k(function(r,e){l.push([f,r,e])});l
+        .push([f])},catch:function(){return k&&new k()},c:l}};})(window,document,[]);
+    </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <div th:replace="~{fragments/navigation :: main-navigation}"></div>
+
+    <!-- Global loader -->
+    <div th:replace="~{fragments/loader :: global-loader}"></div>
+    
+    <!-- Main content -->
+    <main class="min-h-screen">
+        <div layout:fragment="body"></div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: main-footer}"></div>
+</body>
+</html>

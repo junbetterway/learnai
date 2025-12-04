@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="02-optional-loan-issue-seeder" author="junbetterway" context="populate-tickets" runOnChange="true">
+        <preConditions onFail="MARK_RAN">
+            <tableExists schemaName="public" tableName="ticket"/>
+        </preConditions>
+
+        <loadUpdateData
+                schemaName="public"
+                tableName="ticket"
+                primaryKey="reference_number"
+                file="classpath:db/changelog/changes_v1/data/tickets.csv" />
+    </changeSet>
+
+</databaseChangeLog>

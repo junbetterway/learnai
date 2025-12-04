@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <include file="/db/changelog/changes_v1/01-create-ticket-table.xml" />
+    <include file="/db/changelog/changes_v1/02-optional-ticket-seeder.xml" />
+    <include file="/db/changelog/changes_v1/03-create-trades-table.xml" />
+    <include file="/db/changelog/changes_v1/04-optional-trade-seeder.xml" />
+
+</databaseChangeLog>

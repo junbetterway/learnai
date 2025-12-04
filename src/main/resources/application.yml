@@ -1,0 +1,51 @@
+server:
+  port: 8888
+
+spring:
+  profiles:
+    # Activate 'schedule-vectorization' profile to enable scheduled vectorization job (e.g., first-time run)
+    active: local
+
+  application:
+    name: learn-ai
+
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5438/learnai
+    username: learnai
+    password: learnai
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    contexts: populate-tickets,populate-trades
+
+learn-ai:
+  vector:
+    store:
+      api-key: ${CHANGEME_QDRANT_API_KEY}
+      host: ef188b52-88ca-489f-ba31-2f70e2636acb.us-west-2-0.aws.cloud.qdrant.io
+      port: 6334
+      use-tls: true
+    embedding:
+      model: text-embedding-3-small
+      api-key: ${CHANGEME_OPENAI_API_KEY}
+      max-segment-size: 512
+      max-overlap-size: 50
+      log-request: true
+      log-response: true
+  chat:
+    app-id: tBBbaWwo
+    app-secret-key: ${CHANGEME_TALKJS_API_KEY}
+    app-bot-id: team@learnai.com
+  rag:
+    open-ai:
+      model: gpt-4o-mini
+      api-key: ${CHANGEME_OPENAI_API_KEY}
+      temperature: 0.2
+      log-request: true
+      log-response: true

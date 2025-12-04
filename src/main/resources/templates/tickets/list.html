@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}"
+>
+
+<body layout:fragment="body">
+    <div class="overflow-x-auto rounded shadow p-4 px-12 bg-gradient-to-b from-indigo-50 to-white">
+        <h1 class="text-xl font-bold mb-4">Tickets</h1>
+        <div class="mb-4 relative w-full sm:w-1/2">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">🔍</span>
+            <input type="text" id="search-input"
+                   placeholder="Search tickets..."
+                   class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                  placeholder-gray-400 transition"
+            />
+        </div>
+        
+        <table class="min-w-full border border-gray-300">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-2 border-b border-gray-300 text-left">Ticket Number</th>
+                    <th class="px-4 py-2 border-b border-gray-300 text-left">Title</th>
+                    <th class="px-4 py-2 border-b border-gray-300 text-left">Description</th>
+                </tr>
+            </thead>
+    
+            <tbody id="tickets-tbody"
+                   th:fragment="tickets-tbody"
+                   th:data-has-next="${ticketPage.hasNext}"
+                   th:data-next-page="${ticketPage.page + 1}">
+                <tr th:each="ticket : ${ticketPage.rows}" class="hover:bg-gray-50">
+                    <td class="px-4 py-2 border-b border-gray-300 truncate max-w-[100px] sm:max-w-xs">
+                        <a th:href="@{/tickets/{id}(id=${ticket.id})}" class="text-blue-600 hover:underline" target="_blank">
+                            <span th:text="${ticket.referenceNumber}"></span>
+                        </a>
+                    </td>
+                    <td class="px-4 py-2 border-b border-gray-300 truncate max-w-[150px] sm:max-w-xs" th:text="${ticket.title}"></td>
+                    <td class="px-4 py-2 border-b border-gray-300 truncate max-w-[250px] sm:max-w-lg" th:text="${ticket.description}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="mt-4 flex items-center space-x-4">
+            <button id="load-more-btn"
+                    class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 cursor-pointer"
+                    th:data-next-page="${ticketPage.page + 1}"
+                    th:data-has-next="${ticketPage.hasNext}"
+                    th:data-page-size="${pageSize}">
+                Load More
+            </button>
+            <span id="no-more-text" class="hidden text-gray-500">No more tickets</span>
+        </div>
+    </div>
+
+    <script>
+        const ticketsBody = document.getElementById('tickets-tbody');
+        const loadBtn = document.getElementById('load-more-btn');
+        const noMoreText = document.getElementById('no-more-text');
+        const searchInput = document.getElementById('search-input');
+
+        updateLoadMoreButton(loadBtn.dataset.hasNext === 'true');
+
+        function updateLoadMoreButton(hasNext) {
+            if (hasNext) {
+                loadBtn.style.display = 'inline-flex';
+                noMoreText.classList.add('hidden');
+            } else {
+                loadBtn.style.display = 'none';
+                noMoreText.classList.remove('hidden');
+            }
+        }
+
+        async function fetchTickets(url, replace = false) {
+            const res = await fetchWithLoader(url);
+            const html = await res.text();
+
+            // Parse returned fragment
+            const temp = document.createElement('template');
+            temp.innerHTML = html.trim();
+            const fragmentTbody = temp.content.querySelector('tbody');
+            if (!fragmentTbody) return;
+
+            if (replace) {
+                ticketsBody.innerHTML = '';
+            }
+
+            fragmentTbody.querySelectorAll('tr').forEach(tr => ticketsBody.appendChild(tr));
+
+            if (loadBtn) {
+                loadBtn.dataset.nextPage = fragmentTbody.dataset.nextPage;
+                const hasNext = fragmentTbody.dataset.hasNext === 'true';
+                updateLoadMoreButton(hasNext);
+            }
+        }
+
+        async function loadMore() {
+            const res = await fetch(`/tickets/fragment?page=${nextPage}&size=${pageSize}`);
+            const html = await res.text();
+
+            // Parse response and extract tbody fragment
+            const temp = document.createElement('template');
+            temp.innerHTML = html.trim();
+            
+            const fragmentTbody = temp.content.querySelector('tbody');
+            if (!fragmentTbody) return;
+
+            // Append all <tr> rows
+            fragmentTbody.querySelectorAll('tr').forEach(tr => ticketsBody.appendChild(tr));
+
+            // Update metadata
+            const hasNext = fragmentTbody.dataset.hasNext === "true";
+            if (hasNext) {
+                loadBtn.dataset.nextPage = fragmentTbody.dataset.nextPage;
+            } else {
+                loadBtn.style.display = 'none';
+                noMoreText.classList.remove('hidden');
+            }
+        }
+
+        loadBtn?.addEventListener('click', () => {
+            const nextPage = loadBtn.dataset.nextPage;
+            const pageSize = loadBtn.dataset.pageSize;
+            const url = `/tickets/fragment?page=${nextPage}&size=${pageSize}`;
+            fetchTickets(url, false);
+        });
+
+        searchInput?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (!query) {
+                    return;
+                };
+
+                const pageSize = loadBtn.dataset.pageSize;
+                const url = `/tickets/search?query=${encodeURIComponent(query)}&page=0&size=${pageSize}`;
+                fetchTickets(url, true);
+            }
+        });
+
+    </script>
+</body>
+</html>

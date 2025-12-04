@@ -1,0 +1,11 @@
+version: '3'
+services:
+  learnai-postgresql:
+    image: postgres:16.4
+    container_name: learnai-postgresql
+    ports:
+      - '5438:5432'
+    environment:
+      POSTGRES_USER: learnai
+      POSTGRES_PASSWORD: learnai
+      POSTGRES_DB: learnai

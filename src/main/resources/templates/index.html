@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}"
+>
+<body layout:fragment="body">
+    <section class="flex flex-col items-center justify-center text-center px-6 py-12 bg-gradient-to-b from-indigo-50 to-white">
+        <h1 class="text-5xl font-bold text-indigo-700 mb-4">
+            AI-Powered Support Ticket System
+        </h1>
+        <p class="text-lg text-gray-600 max-w-2xl mb-8">
+            Welcome to Learn AI Experience! Explore how Artificial Intelligence can streamline tech support processes
+            by categorizing, prioritizing and assisting in resolving user issues efficiently.
+        </p>
+        <a href="/tickets" class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition">
+            Start Demo
+        </a>
+    </section>
+
+    <section class="pb-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+            <a href="/tickets" class="block text-center p-8 rounded-xl border border-gray-300 shadow-sm transition hover:shadow-lg hover:border-indigo-600 hover:-translate-y-1 bg-white">
+                <div class="text-indigo-600 text-4xl mb-3">🔍</div>
+                <h3 class="font-semibold text-xl mb-2">Vector Search</h3>
+                <p class="text-gray-600">
+                    Discover related support tickets using semantic similarity — even when the wording differs.
+                </p>
+            </a>
+            
+            <a href="/chats/rag" class="block text-center p-8 rounded-xl border border-gray-300 shadow-sm transition hover:shadow-lg hover:border-indigo-600 hover:-translate-y-1 bg-white">
+                <div class="text-indigo-600 text-4xl mb-3">🤖</div>
+                <h3 class="font-semibold text-xl mb-2">Chat Bots</h3>
+                <p class="text-gray-600">
+                    Conversational AI bot powered by Retrieval-Augmented Generation (RAG) — combining context search and reasoning for instant support responses.
+                </p>
+            </a>
+
+            <a href="/chats/agentic" class="block text-center p-8 rounded-xl border border-gray-300 shadow-sm transition hover:shadow-lg hover:border-indigo-600 hover:-translate-y-1 bg-white">
+                <div class="text-indigo-600 text-4xl mb-3">🧠</div>
+                <h3 class="font-semibold text-xl mb-2">Agentic Systems</h3>
+                <p class="text-gray-600">
+                    Autonomous AI agents that plan, reason and take actions — automating ticket triage, diagnostics and resolution flows end-to-end.
+                </p>
+            </a>
+        </div>
+    </section>
+</body>
+</html>

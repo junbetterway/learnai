@@ -1,0 +1,27 @@
+<div th:fragment="global-loader">
+    <div id="global-loader" class="fixed inset-0 flex items-center justify-center z-50 hidden pointer-events-none">
+        <div class="absolute inset-0 bg-white/70"></div>
+        <div class="relative w-16 h-16 border-8 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
+    </div>
+
+    <script>
+        const loader = document.getElementById('global-loader');
+
+        function showLoader() {
+            loader.classList.remove('hidden');
+        }
+
+        function hideLoader() {
+            loader.classList.add('hidden');
+        }
+
+        async function fetchWithLoader(url, options) {
+            showLoader();
+            try {
+                return await fetch(url, options);
+            } finally {
+                hideLoader();
+            }
+        }
+    </script>
+</div>

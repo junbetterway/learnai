@@ -1,0 +1,8 @@
+system_id,price,size,status,error_details
+TRADE-2025-00001,95,5000000,BOOKED,
+TRADE-2025-00002,91,1000000,PENDING,
+TRADE-2025-00003,97.5,4000000,ERROR,"Insufficient position to cover trade"
+TRADE-2025-00004,96,3500000,ERROR,"Loan does not exist in external system"
+TRADE-2025-00005,92,4750000,ERROR,"Network timeout error while processing with external system"
+TRADE-2025-00006,91,2000000,BOOKED,
+TRADE-2025-00007,93,3300000,PENDING,

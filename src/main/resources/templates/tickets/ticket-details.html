@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}"
+>
+<body layout:fragment="body">
+    <div class="max-w-3xl mx-auto mt-4 p-4 bg-white shadow-lg rounded-lg border border-gray-200">
+        <h1 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-3">Ticket Details</h1>
+        <div class="space-y-6">
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <label class="block text-gray-600 font-semibold">🆔 Reference Number</label>
+                <p th:text="${ticket.referenceNumber}" class="text-gray-900 font-medium"></p>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <label class="block text-gray-600 font-semibold">🏷️ Title</label>
+                <p th:text="${ticket.title}" class="text-gray-900 font-medium"></p>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <label class="block text-gray-600 font-semibold">📝 Description</label>
+                <pre th:text="${ticket.description}" class="text-gray-900 whitespace-pre-line leading-relaxed"></pre>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                <label class="block text-gray-600 font-semibold">💡 Solution</label>
+                <p th:text="${ticket.solution ?: 'No solution provided yet'}" class="text-gray-900 whitespace-pre-line leading-relaxed"></p>
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-start">
+            <a th:href="@{/tickets}"
+               class="px-6 py-2 bg-indigo-600 text-white rounded-lg font-medium shadow hover:bg-indigo-700 transition">
+                Back to Tickets
+            </a>
+        </div>
+    </div>
+</body>
+</html>

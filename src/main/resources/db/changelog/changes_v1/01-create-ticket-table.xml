@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="01-create-ticket-table" author="junbetterway">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists schemaName="public" tableName="ticket"/>
+            </not>
+        </preConditions>
+
+        <createTable schemaName="public" tableName="ticket" remarks="Stores reported issues by customers">
+            <column name="id" type="serial" remarks="Primary key from sequence">
+                <constraints nullable="false" primaryKey="true" unique="true" primaryKeyName="pk_ticket"/>
+            </column>
+            <column name="severity" type="varchar(10)" remarks="Severity of the reported issue (e.g., LOW, HIGH))">
+                <constraints nullable="false" />
+            </column>
+            <column name="title" type="varchar" remarks="Title of the reported issue">
+                <constraints nullable="false" />
+            </column>
+            <column name="reference_number" type="varchar" remarks="Ticket reference number" />
+            <column name="description" type="text" remarks="Detailed description of the reported issue" />
+            <column name="solution" type="text" remarks="Detailed solution used to resolve the reported issue" />
+
+            <column name="updated_at" type="timestamp" defaultValueComputed="timezone('UTC', now())" remarks="Timestamp of the latest update" />
+            <column name="vector_synced_at" type="timestamp" remarks="Timestamp of the last sync to vector store" />
+        </createTable>
+
+        <createIndex indexName="idx_ticket_updated_at" schemaName="public" tableName="ticket">
+            <column name="updated_at"/>
+        </createIndex>
+        <createIndex indexName="idx_ticket_vector_synced_at" schemaName="public" tableName="ticket">
+            <column name="vector_synced_at"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
