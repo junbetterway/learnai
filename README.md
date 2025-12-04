@@ -1,7 +1,22 @@
 # Getting Started
-A Spring Boot + Maven application built on Java 21 and LangChain4J. This project showcases AI-driven tech-support automation,
-including ticket categorization, prioritization, and resolution assistance. Instructions for building and running the app are 
+A Spring Boot + Maven application built on Java 21 and LangChain4J. This project showcases AI-driven tech-support system,
+including ticket categorization, prioritization and escalation assistance. Instructions for building and running the app are 
 included below.
+
+## Libraries/Tools Used
+* Java 21
+* [LangChain4J](https://docs.langchain4j.dev/) for AI integrations
+* TalkJS for chat-based user interactions. Sign-up for free: https://talkjs.com/
+* Qdrant Vector Database hosted in the cloud. Sign-up for free: https://qdrant.tech/
+* OpenAI for embedding and language models. Sign-up: https://platform.openai.com/signup
+* [Spring Boot](https://spring.io/projects/spring-boot) with the following components:
+   * Spring Web
+   * Spring Data JPA
+   * Spring Thymeleaf (server-side rendering)
+* PostgreSQL RDBMS using [Docker](https://www.docker.com/) (see `docker-compose.yml`)
+* [Lombok](https://projectlombok.org/)
+* [Mapstruct](https://mapstruct.org/)
+* Maven
 
 ### Setup Java 21 SDK in WSL and Run Application in IntelliJ IDEA
 If you're currently using a different JVM version (e.g., for another project), follow these steps to install Java 21 in WSL:
